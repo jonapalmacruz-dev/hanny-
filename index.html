@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#281c2c">
+<title>Un año más contigo</title>
+<style>
+:root{--bg:#1d1722;--panel:#2b2130;--gold:#e6c98b;--cream:#fff8ee;--muted:#d8cbd5;--pink:#d99aa9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#513448 0,#281e2d 42%,#17131b 100%);}
+main{width:min(920px,92%);margin:auto;padding:48px 0 60px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font:12px Arial,sans-serif}.heart{color:var(--pink);font-size:27px;margin:12px 0}h1{font-size:clamp(36px,7vw,66px);font-weight:normal;line-height:1.05;margin:12px 0;color:var(--cream)}.intro{max-width:620px;margin:0 auto 30px;color:var(--muted);font-size:18px;line-height:1.7}.photo-wrap{width:min(520px,100%);margin:28px auto 38px;padding:10px;border:1px solid #a88b76;border-radius:5px;background:#ffffff0b;box-shadow:0 20px 60px #0005}.photo-wrap img{display:block;width:100%;max-height:440px;object-fit:cover}.photo-note{font:12px Arial,sans-serif;color:var(--muted);padding:10px 4px 2px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;text-align:left}.card{background:linear-gradient(145deg,#382a3b,#241d2a);border:1px solid #9f7c80;border-radius:9px;padding:24px;box-shadow:0 12px 35px #0003}.card h2{font-weight:normal;color:var(--gold);font-size:25px;margin:0 0 8px}.date{font:12px Arial,sans-serif;letter-spacing:.08em;color:#d7b8c3}.count{font:14px Arial,sans-serif;color:var(--muted);margin:18px 0;min-height:20px}.letter{white-space:pre-wrap;line-height:1.85;font-size:17px;color:var(--cream);border-top:1px solid #846575;padding-top:18px;margin-top:16px}.locked{font:13px Arial,sans-serif;color:#e3cbd4;background:#ffffff0a;padding:12px;border-radius:5px}.signature{color:var(--gold);margin-top:22px;font-style:italic}.footer{margin-top:38px;color:#b9aab8;font:12px Arial,sans-serif}.hidden{display:none!important}
+@media(max-width:680px){main{padding-top:34px}.cards{grid-template-columns:1fr}.card{padding:21px}.intro{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Para nosotros, con todo mi cariño</div>
+  <div class="heart">♥</div>
+  <h1>Un año más contigo</h1>
+  <p class="intro">Hay palabras que merecen esperar el momento indicado. Preparé estas dos cartas para despedir este año y recibir juntos, aunque sea a la distancia, el que comienza.</p>
+  <div class="photo-wrap" id="photoWrap">
+    <img id="couplePhoto" src="foto.jpg" alt="Nuestra fotografía" onerror="this.style.display='none';document.getElementById('photoNote').textContent='Coloca una fotografía llamada foto.jpg junto a index.html para que aparezca aquí.'">
+    <div class="photo-note" id="photoNote">Un recuerdo nuestro</div>
+  </div>
+  <section class="cards">
+    <article class="card">
+      <h2>La última carta del año</h2>
+      <div class="date">31 DE DICIEMBRE DE 2026 · 11:00 P. M.</div>
+      <div class="count" id="count1">Calculando…</div>
+      <div id="lock1" class="locked">Esta carta se abrirá cuando llegue el momento. ♥</div>
+      <div id="letter1" class="letter hidden">Mi amor:
+
+[Escribe aquí tu última carta del año.]
+
+Con todo mi cariño.</div>
+    </article>
+    <article class="card">
+      <h2>La primera carta del año</h2>
+      <div class="date">1 DE ENERO DE 2027 · 12:00 A. M.</div>
+      <div class="count" id="count2">Calculando…</div>
+      <div id="lock2" class="locked">Esta carta se abrirá al comenzar el nuevo año. ♥</div>
+      <div id="letter2" class="letter hidden">Hola, amor:
+
+[Escribe aquí tu primera carta del año.]
+
+Feliz Año Nuevo. Te quiero.</div>
+    </article>
+  </section>
+  <div class="footer">Hecho con amor · 2026 — 2027</div>
+</main>
+<script>
+'use strict';
+// Horario de Ciudad de México (UTC-6 en estas fechas).
+const moments = [
+  {time: new Date('2026-12-31T23:00:00-06:00'), count:'count1', lock:'lock1', letter:'letter1'},
+  {time: new Date('2027-01-01T00:00:00-06:00'), count:'count2', lock:'lock2', letter:'letter2'}
+];
+function update(){
+  const now = Date.now();
+  for (const item of moments){
+    const left = item.time.getTime() - now;
+    const count = document.getElementById(item.count);
+    const lock = document.getElementById(item.lock);
+    const letter = document.getElementById(item.letter);
+    if(left <= 0){
+      count.textContent = 'Ya puedes leer tu carta ♥';
+      lock.classList.add('hidden');
+      letter.classList.remove('hidden');
+    } else {
+      const days=Math.floor(left/86400000);
+      const hours=Math.floor((left%86400000)/3600000);
+      const mins=Math.floor((left%3600000)/60000);
+      const secs=Math.floor((left%60000)/1000);
+      count.textContent = `Faltan ${days} días, ${hours} h, ${mins} min y ${secs} s`;
+    }
+  }
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>

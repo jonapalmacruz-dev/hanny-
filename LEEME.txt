@@ -1,0 +1,8 @@
+PÁGINA DE CARTAS DE FIN DE AÑO
+
+1. Sube index.html a la raíz de tu repositorio de GitHub.
+2. Si quieres una fotografía, coloca una imagen llamada exactamente foto.jpg en la misma raíz.
+3. En index.html puedes reemplazar los textos entre corchetes por tus cartas.
+4. En GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
+
+Las cartas se muestran según el reloj del dispositivo que visita la página. Para estas fechas se usa el horario de Ciudad de México.
